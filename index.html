@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>プログラミング 基礎用語 学習ページ</title>
+    <style>
+        :root {
+            --bg-color: #f7f9fc;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-sub: #718096;
+            --primary: #4361ee;
+            --primary-light: #e0e7ff;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --transition: all 0.25s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e2e8f0;
+            --text-sub: #a0aec0;
+            --primary: #6366f1;
+            --primary-light: #312e81;
+            --border-color: #2d3748;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-top: 10px;
+        }
+
+        h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            box-shadow: var(--shadow);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-sub);
+            font-size: 1.1rem;
+        }
+
+        .categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-sub);
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cat-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .stats {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card-header {
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .term-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .arrow {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            transition: transform 0.2s ease;
+        }
+
+        .card.open .arrow {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease-out, padding 0.25s ease-out;
+            padding: 0 16px;
+            background-color: var(--card-bg);
+            border-top: 1px solid transparent;
+        }
+
+        .card.open .card-body {
+            max-height: 200px;
+            padding: 12px 16px 16px 16px;
+            border-top-color: var(--border-color);
+        }
+
+        .term-desc {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+        }
+
+        .no-result {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-sub);
+            display: none;
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <header>
+        <h1>プログラミング基礎用語</h1>
+        <button class="theme-toggle" id="themeToggleBtn">🌙 ダーク</button>
+    </header>
+
+    <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="用語や説明を検索...">
+    </div>
+
+    <div class="categories" id="categoryContainer">
+        <button class="cat-btn active" data-cat="all">すべて</button>
+        <button class="cat-btn" data-cat="basic">基本用語</button>
+        <button class="cat-btn" data-cat="control">条件・ループ</button>
+        <button class="cat-btn" data-cat="func">関数・処理</button>
+        <button class="cat-btn" data-cat="oop">オブジェクト指向</button>
+        <button class="cat-btn" data-cat="web">Web・開発基礎</button>
+        <button class="cat-btn" data-cat="tools">デバッグ・ツール</button>
+    </div>
+
+    <div class="stats">
+        <span id="termCount">全 50 項目</span>
+        <span>タップして解説を開閉</span>
+    </div>
+
+    <div class="card-list" id="cardList"></div>
+    <div class="no-result" id="noResult">該当する用語が見つかりませんでした</div>
+
+    <script>
+        const termsData = [
+            // 基本用語
+            { term: "プログラム", desc: "コンピューターに指示を出して動作させるための命令の集まり。", category: "basic" },
+            { term: "コード", desc: "プログラムの命令を文字で書いたもの。", category: "basic" },
+            { term: "コンピュータ", desc: "データを処理するための機械で、プログラムの指示に従って動く。", category: "basic" },
+            { term: "言語", desc: "プログラムを書くための文法が決まった言葉。", category: "basic" },
+            { term: "変数", desc: "データを入れておく「箱」のようなもの。", category: "basic" },
+            { term: "データ", desc: "数字や文字など、コンピューターで扱う情報。", category: "basic" },
+            { term: "数値", desc: "1, 2, 3などの数字のデータ。", category: "basic" },
+            { term: "文字列", desc: "「こんにちは」など文字や文章のデータ。", category: "basic" },
+            { term: "代入", desc: "変数にデータを入れること。例：x = 5（xに5を入れる）", category: "basic" },
+            { term: "演算", desc: "数を使った計算。たとえば、足し算（+）、引き算（-）など。", category: "basic" },
+
+            // 条件・繰り返し
+            { term: "条件", desc: "「もし〜なら〜する」という判断のルール。", category: "control" },
+            { term: "条件文", desc: "条件に応じて動作を変えるプログラムの文。例：if文", category: "control" },
+            { term: "ループ", desc: "同じ処理を何回も繰り返すこと。", category: "control" },
+            { term: "for文", desc: "繰り返し（ループ）をするためのプログラム。", category: "control" },
+            { term: "while文", desc: "ある条件が成り立っている間、繰り返すためのプログラム。", category: "control" },
+            { term: "配列", desc: "データを順番に並べて保存する「リスト」。", category: "control" },
+
+            // 関数・処理
+            { term: "関数", desc: "決まった処理をひとまとめにしたもの。", category: "func" },
+            { term: "引数", desc: "関数に渡す情報。例えば、計算したい数など。", category: "func" },
+            { term: "戻り値", desc: "関数が計算して返してくる結果。", category: "func" },
+            { term: "コンパイル", desc: "プログラムをコンピュータが理解できる形に変換すること。", category: "func" },
+            { term: "実行", desc: "プログラムを動かして結果を出すこと。", category: "func" },
+
+            // オブジェクト指向
+            { term: "クラス", desc: "オブジェクトを作るための設計図。", category: "oop" },
+            { term: "メソッド", desc: "クラスの中で使える関数。", category: "oop" },
+            { term: "インスタンス", desc: "クラスから作られた実際のオブジェクト。", category: "oop" },
+            { term: "継承", desc: "特徴や機能を引き継いで新しいクラスを作ること。", category: "oop" },
+            { term: "ポリモーフィズム", desc: "同じ名前のメソッドが異なるクラスで違う動作をする仕組み。", category: "oop" },
+            { term: "オブジェクト", desc: "データと操作を一つにまとめたもの。", category: "oop" },
+
+            // Web・開発基礎
+            { term: "フレームワーク", desc: "プログラムを作るためのひな型や部品が集まったもの。", category: "web" },
+            { term: "HTML", desc: "ウェブページの構造を作る言語。", category: "web" },
+            { term: "CSS", desc: "ウェブページの見た目をデザインするための言語。", category: "web" },
+            { term: "JavaScript", desc: "動きをつけるためのプログラミング言語。", category: "web" },
+            { term: "フロントエンド", desc: "ウェブサイトの、ユーザーが目にする部分。", category: "web" },
+            { term: "バックエンド", desc: "サーバー側で動くプログラム。", category: "web" },
+            { term: "クライアント", desc: "サーバーから情報を受け取る側のコンピュータ。", category: "web" },
+            { term: "サーバー", desc: "情報を保存してネットワークを通して送るためのコンピュータ。", category: "web" },
+            { term: "データベース", desc: "大量のデータを保存して簡単に探せるようにするためのシステム。", category: "web" },
+
+            // デバッグ・ツール
+            { term: "コメント", desc: "プログラムの中に書く、説明のメモ。", category: "tools" },
+            { term: "インデント", desc: "コードを見やすくするための字下げ。", category: "tools" },
+            { term: "デバッグ", desc: "プログラムの間違いを見つけて直すこと。", category: "tools" },
+            { term: "バグ", desc: "プログラムの間違いやエラー。", category: "tools" },
+            { term: "エラー", desc: "プログラムがうまく動かない原因となる問題。", category: "tools" },
+            { term: "ライブラリ", desc: "使う機能が集まったファイルやプログラムのセット。", category: "tools" },
+            { term: "モジュール", desc: "プログラムの機能をまとめた部品のようなもの。", category: "tools" },
+            { term: "API", desc: "プログラム同士をつなげるための仕組み。", category: "tools" },
+            { term: "ファイルパス", desc: "ファイルやフォルダの場所を表す道筋。", category: "tools" },
+            { term: "Git", desc: "プログラムの変更履歴を管理するツール。", category: "tools" },
+            { term: "GitHub", desc: "Gitで管理したプログラムを共有するサービス。", category: "tools" },
+            { term: "コマンド", desc: "コンピュータに直接指示を出すための短い言葉。", category: "tools" },
+            { term: "ターミナル", desc: "コマンドを入力してコンピュータを操作する画面。", category: "tools" },
+            { term: "フォルダ", desc: "ファイルをまとめて保存する場所。", category: "tools" }
+        ];
+
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        const cardListEl = document.getElementById('cardList');
+        const searchInputEl = document.getElementById('searchInput');
+        const categoryContainerEl = document.getElementById('categoryContainer');
+        const termCountEl = document.getElementById('termCount');
+        const noResultEl = document.getElementById('noResult');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const bodyEl = document.body;
+
+        // Dark mode initialization
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        bodyEl.setAttribute('data-theme', savedTheme);
+        updateThemeButton(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = bodyEl.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            bodyEl.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        });
+
+        function updateThemeButton(theme) {
+            themeToggleBtn.textContent = theme === 'light' ? '🌙 ダーク' : '☀️ ライト';
+        }
+
+        function renderCards() {
+            cardListEl.innerHTML = '';
+            
+            const filtered = termsData.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchesSearch = item.term.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                      item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            termCountEl.textContent = `全 ${filtered.length} 項目`;
+
+            if (filtered.length === 0) {
+                noResultEl.style.display = 'block';
+                return;
+            } else {
+                noResultEl.style.display = 'none';
+            }
+
+            filtered.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="term-title">${item.term}</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="term-desc">${item.desc}</p>
+                    </div>
+                `;
+
+                const header = card.querySelector('.card-header');
+                header.addEventListener('click', () => {
+                    card.classList.toggle('open');
+                });
+
+                cardListEl.appendChild(card);
+            });
+        }
+
+        searchInputEl.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderCards();
+        });
+
+        categoryContainerEl.addEventListener('click', (e) => {
+            if (e.target.classList.contains('cat-btn')) {
+                document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                currentCategory = e.target.getAttribute('data-cat');
+                renderCards();
+            }
+        });
+
+        // Initial render
+        renderCards();
+    </script>
+</body>
+</html>
